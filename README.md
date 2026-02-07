@@ -1,4 +1,4 @@
-# 🎓 Creata Mentor - Placement Preparation Platform
+n# 🎓 Creata Mentor - Placement Preparation Platform
 
 A comprehensive, AI-powered placement preparation platform designed to help students ace their technical interviews and land their dream jobs. Built with React, Vite, Express, and powered by Google's Gemini 2.5 Flash AI.
 
