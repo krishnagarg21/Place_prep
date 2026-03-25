@@ -19,6 +19,9 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
+// Serve static compiled frontend files from 'dist' directory
+app.use(express.static(path.join(__dirname, 'dist')));
+
 // Serve Company NOTES directory as static files
 // Serve Company NOTES directory as static files
 // app.use('/company-files', express.static(path.join(__dirname, 'Company NOTES')));
@@ -235,8 +238,13 @@ app.get('/api/company-notes/file/:companyName', (req, res) => {
     }
 });
 
-// Start server if not running in Vercel (or similar serverless environment)
-if (process.env.NODE_ENV !== 'production') {
+// Catch-all route to serve the React app for any unrecognized routes
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+});
+
+// Start server (unless explicitly prevented by Vercel environment)
+if (!process.env.VERCEL) {
     app.listen(PORT, () => {
         console.log(`✅ Backend server running on http://localhost:${PORT}`);
         console.log(`📡 API endpoints:`);
