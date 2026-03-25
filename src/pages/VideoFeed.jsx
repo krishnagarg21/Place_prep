@@ -11,10 +11,8 @@ function VideoFeed() {
     const [error, setError] = useState(null);
     const [hasSearched, setHasSearched] = useState(false);
 
-    const handleSearch = async (e) => {
-        e.preventDefault();
-
-        if (!searchQuery.trim()) {
+    const performSearch = async (query) => {
+        if (!query.trim()) {
             setError('Please enter a skill or course name');
             return;
         }
@@ -24,7 +22,7 @@ function VideoFeed() {
         setHasSearched(true);
 
         try {
-            const results = await searchVideos(searchQuery, 20);
+            const results = await searchVideos(query, 20);
             setVideos(results);
 
             if (results.length === 0) {
@@ -36,6 +34,11 @@ function VideoFeed() {
         } finally {
             setLoading(false);
         }
+    };
+
+    const handleSearch = (e) => {
+        e.preventDefault();
+        performSearch(searchQuery);
     };
 
     const handleVideoClick = (url) => {
@@ -126,11 +129,7 @@ function VideoFeed() {
                                         className="suggested-tag"
                                         onClick={() => {
                                             setSearchQuery(tag);
-                                            // Trigger search after setting query
-                                            setTimeout(() => {
-                                                const form = document.querySelector('.search-form');
-                                                form?.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-                                            }, 100);
+                                            performSearch(tag);
                                         }}
                                     >
                                         {tag}

@@ -37,8 +37,8 @@ function Navbar({ theme, toggleTheme }) {
       <div className="navbar-container">
 
         <Link to="/" className="navbar-logo">
-          <img src="/logo.png" alt="Creata Mentor Logo" className="logo-image" />
-          <span>Creata Mentor</span>
+          <img src="/logo.png" alt="Place-Prep Logo" className="logo-image" />
+          <span>Place-Prep</span>
         </Link>
 
         {/* Desktop Navigation */}

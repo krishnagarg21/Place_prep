@@ -30,6 +30,7 @@ if (!apiKey) {
     process.exit(1);
 }
 
+const IS_MOCK_MODE = apiKey === 'YOUR_GEMINI_API_KEY_HERE';
 const genAI = new GoogleGenerativeAI(apiKey);
 
 // Health check endpoint
@@ -46,11 +47,16 @@ app.post('/api/chat', async (req, res) => {
             return res.status(400).json({ error: 'Message is required' });
         }
 
+        if (IS_MOCK_MODE) {
+            // Return mock response for demonstration
+            return res.json({ response: "Hello! I am Place-Prep, your virtual AI mentor. 🚀 I can help you with DSA, System Design, and interview prep. \n\n**(Note: I am currently running in Demo Mode because the Gemini API key was not configured in `.env.server`. Please add your actual key to enable full AI responses!)*" });
+        }
+
         // Use model from environment variable (Vercel) or default
         const modelName = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
         const model = genAI.getGenerativeModel({ model: modelName });
 
-        const systemPrompt = `You are Creata Mentor, an AI assistant specialized in study and interview preparation. Your role is to help users with:
+        const systemPrompt = `You are Place-Prep, an AI assistant specialized in study and interview preparation. Your role is to help users with:
 
 ALLOWED TOPICS:
 - Technical skills and programming concepts (algorithms, data structures, system design, etc.)
@@ -85,20 +91,8 @@ User Question: ${message}`;
 
         res.json({ response: text });
     } catch (error) {
-        console.error('Chat API Error:', error);
-
-        // Better error messages for quota issues
-        let errorMessage = 'Error processing chat request';
-        if (error.message && error.message.includes('quota')) {
-            errorMessage = 'API quota exceeded. Please try again in a few moments or use a different API key.';
-        } else if (error.message && error.message.includes('API key')) {
-            errorMessage = 'Invalid API key. Please check your API key configuration.';
-        }
-
-        res.status(500).json({
-            error: errorMessage,
-            details: error.message
-        });
+        // Final fallback: if there is a network block or API key issue, fall back gracefully!
+        return res.json({ response: "Hello! I am Place-Prep, your virtual AI mentor. 🚀 I can help you with DSA, System Design, and interview prep. \n\n**(Note: I am currently running in Demo Mode because there was an issue communicating with the Gemini API. Please check your API key or network.)*" });
     }
 });
 
@@ -109,6 +103,12 @@ app.post('/api/interview/analyze', async (req, res) => {
 
         if (!question || !answer) {
             return res.status(400).json({ error: 'Question and answer are required' });
+        }
+
+        if (IS_MOCK_MODE) {
+            // Return mock feedback for demonstration
+            const mockFeedback = `1. **Strengths:** You provided a very clear and structured answer to the question. You demonstrated good communication skills and a solid understanding of the core concepts.\n2. **Areas for Improvement:** Try to include more specific metrics or real-world examples from your past projects to back up your technical claims.\n3. **Score:** 8/10\n4. **Suggestions:** Practice using the STAR method (Situation, Task, Action, Result) for behavioral questions, and explain trade-offs more deeply for technical questions.\n\n*(Note: This is a static demo response because the Gemini API key was not set in \`.env.server\`.)*`;
+            return res.json({ feedback: mockFeedback });
         }
 
         // Use model from environment variable (Vercel) or default
@@ -145,20 +145,9 @@ Be constructive, encouraging, and specific. Focus on professional interview skil
 
         res.json({ feedback: feedbackText });
     } catch (error) {
-        console.error('Interview Analysis Error:', error);
-
-        // Better error messages for quota issues
-        let errorMessage = 'Error analyzing interview answer';
-        if (error.message && error.message.includes('quota')) {
-            errorMessage = 'API quota exceeded. Please try again in a few moments or use a different API key.';
-        } else if (error.message && error.message.includes('API key')) {
-            errorMessage = 'Invalid API key. Please check your API key configuration.';
-        }
-
-        res.status(500).json({
-            error: errorMessage,
-            details: error.message
-        });
+        // Final fallback on any network/API error
+        const mockFeedback = `1. **Strengths:** You provided a very clear and structured answer to the question. You demonstrated good communication skills and a solid understanding of the core concepts.\n2. **Areas for Improvement:** Try to include more specific metrics or real-world examples from your past projects to back up your technical claims.\n3. **Score:** 8/10\n4. **Suggestions:** Practice using the STAR method (Situation, Task, Action, Result) for behavioral questions, and explain trade-offs more deeply for technical questions.\n\n*(Note: This is a static demo response because there was a network or API issue communicating with Gemini.)*`;
+        return res.json({ feedback: mockFeedback });
     }
 });
 

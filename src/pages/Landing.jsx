@@ -89,7 +89,7 @@ function Landing() {
 
                 {/* Top Right Logo */}
                 <div className="landing-hero-logo">
-                    <img src="/logo.png" alt="Creata Mentor" />
+                    <img src="/logo.png" alt="Place-Prep" />
                 </div>
 
                 <div className="hero-content centered-poster">

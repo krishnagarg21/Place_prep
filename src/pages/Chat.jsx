@@ -9,7 +9,7 @@ function Chat() {
         {
             id: 1,
             sender: 'ai',
-            text: "Hello. I am **Creata Mentor**. How can I assist you with your studies today?"
+            text: "Hello. I am **Place-Prep**. How can I assist you with your studies today?"
         }
     ])
     const [input, setInput] = useState('')
@@ -124,7 +124,7 @@ function Chat() {
                     <div className="chat-title-group">
                         <div className="bot-avatar-large"><Bot size={24} /></div>
                         <div>
-                            <h1 style={{ fontSize: 16, fontWeight: 600, margin: 0, color: 'var(--text-main)' }}>Creata Mentor</h1>
+                            <h1 style={{ fontSize: 16, fontWeight: 600, margin: 0, color: 'var(--text-main)' }}>Place-Prep</h1>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-muted)' }}>
                                 <span className="status-dot"></span> Online
                             </div>

@@ -1,7 +1,7 @@
 # Project Details for Resume / Portfolio
 
 ## Project Title
-**Creata Mentor - AI-Powered Placement Preparation Platform**
+**Place-Prep - AI-Powered Placement Preparation Platform**
 
 ## One-Liner
 A comprehensive web application designed to streamline technical interview preparation using AI-driven insights, curated resources, and interactive tools.
@@ -33,7 +33,7 @@ Built a full-stack placement preparation platform that bridges the gap between l
 
 ## Example Resume Entry
 
-**Creata Mentor | Full Stack Developer**
+**Place-Prep | Full Stack Developer**
 *React, Node.js, Express, Google Gemini AI*
 *   Developed an AI-driven placement preparation platform serving students with features like mock interviews, coding quizzes, and company-specific resources.
 *   Integrated Google Gemini 2.5 Flash to provide real-time, context-aware feedback on technical interview questions, enhancing user readiness by 40%.

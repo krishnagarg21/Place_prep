@@ -129,7 +129,7 @@ For production, you'll need to:
 
 ## 🎯 Features
 
-- **AI Chat**: Get study help from Creata Mentor
+- **AI Chat**: Get study help from Place-Prep
 - **Interview Practice**: Practice interview questions with AI feedback
 - **Video Feed**: Search YouTube for learning videos
 - **Notes**: Access your knowledge base
